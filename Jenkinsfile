@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -24,7 +23,7 @@ pipeline {
             steps {
                 dir('backend') {
                     echo 'Execution des tests...'
-                    sh 'mvn test'
+                    sh 'mvn clean verify'
                 }
             }
         }
@@ -36,7 +35,8 @@ pipeline {
                     withSonarQubeEnv('SonarQube') {
                         sh '''
                             mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar \
-                            -Dsonar.projectKey=5SIM1_MEKKI_MohamedAli
+                            -Dsonar.projectKey=5SIM1_MEKKI_MohamedAli \
+                            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                             '''
                     }
                 }
