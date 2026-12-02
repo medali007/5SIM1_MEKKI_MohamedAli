@@ -35,9 +35,9 @@ pipeline {
                     echo 'Analyse SonarQube...'
                     withSonarQubeEnv('SonarQube') {
                         sh '''
-                            mvn sonar:sonar \
+                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar \
                             -Dsonar.projectKey=5SIM1_MEKKI_MohamedAli
-                        '''
+                            '''
                     }
                 }
             }
