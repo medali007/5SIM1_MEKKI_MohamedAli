@@ -11,7 +11,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/entreprise")
 @AllArgsConstructor
-@CrossOrigin("*")
+@CrossOrigin(origins = "${app.cors.allowed-origin}")
 public class EntrepriseController {
 
     IEntrepriseService entrepriseService;

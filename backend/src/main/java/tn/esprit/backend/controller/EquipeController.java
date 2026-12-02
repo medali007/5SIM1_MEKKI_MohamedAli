@@ -13,7 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/equipe")
 @AllArgsConstructor
-@CrossOrigin("*")
+@CrossOrigin(origins = "${app.cors.allowed-origin}")
 public class EquipeController {
 
     IEquipeService equipeService;
