@@ -2,6 +2,7 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.backend.dto.ProjetDTO;
 import tn.esprit.backend.entity.Projet;
 import tn.esprit.backend.service.IProjetService;
 
@@ -16,13 +17,13 @@ public class ProjetController {
     IProjetService projetService;
 
     @PostMapping("/add")
-    public Projet addProjet(@RequestBody Projet projet) {
-        return projetService.addProjet(projet);
+    public ProjetDTO addProjet(@RequestBody ProjetDTO projetDTO) {
+        return toDTO(projetService.addProjet(toEntity(projetDTO)));
     }
 
     @PutMapping("/update")
-    public Projet updateProjet(@RequestBody Projet projet) {
-        return projetService.updateProjet(projet);
+    public ProjetDTO updateProjet(@RequestBody ProjetDTO projetDTO) {
+        return toDTO(projetService.updateProjet(toEntity(projetDTO)));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -31,12 +32,32 @@ public class ProjetController {
     }
 
     @GetMapping("/get/{id}")
-    public Projet getProjetById(@PathVariable Long id) {
-        return projetService.getProjetById(id);
+    public ProjetDTO getProjetById(@PathVariable Long id) {
+        return toDTO(projetService.getProjetById(id));
     }
 
     @GetMapping("/all")
-    public List<Projet> getAllProjets() {
-        return projetService.getAllProjets();
+    public List<ProjetDTO> getAllProjets() {
+        return projetService.getAllProjets()
+                .stream()
+                .map(this::toDTO)
+                .toList();
+    }
+
+    private Projet toEntity(ProjetDTO dto) {
+        if (dto == null) {
+            return null;
+        }
+        Projet projet = new Projet();
+        projet.setId(dto.getId());
+        projet.setSujet(dto.getSujet());
+        return projet;
+    }
+
+    private ProjetDTO toDTO(Projet projet) {
+        if (projet == null) {
+            return null;
+        }
+        return new ProjetDTO(projet.getId(), projet.getSujet());
     }
 }
