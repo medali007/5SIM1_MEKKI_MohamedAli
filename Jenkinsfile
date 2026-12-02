@@ -13,30 +13,38 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Compilation du projet...'
-                sh 'mvn clean compile'
+                dir('backend') {
+                    echo 'Compilation du projet...'
+                    sh 'mvn clean compile'
+                }
             }
         }
 
         stage('Tests') {
             steps {
-                echo 'Execution des tests unitaires...'
-                sh 'mvn test'
+                dir('backend') {
+                    echo 'Execution des tests...'
+                    sh 'mvn test'
+                }
             }
         }
 
         stage('SonarQube') {
             steps {
-                echo 'Analyse de la qualite du code...'
-                withSonarQubeEnv('SonarQube') {
-                    sh 'mvn sonar:sonar -Dsonar.projectKey=5SIM1_MEKKI_MohamedAli'
+                dir('backend') {
+                    echo 'Analyse SonarQube...'
+                    withSonarQubeEnv('SonarQube') {
+                        sh '''
+                            mvn sonar:sonar \
+                            -Dsonar.projectKey=5SIM1_MEKKI_MohamedAli
+                        '''
+                    }
                 }
             }
         }
 
         stage('Quality Gate') {
             steps {
-                echo 'Verification du Quality Gate...'
                 timeout(time: 5, unit: 'MINUTES') {
                     waitForQualityGate abortPipeline: true
                 }
@@ -45,8 +53,10 @@ pipeline {
 
         stage('Package') {
             steps {
-                echo 'Generation du livrable...'
-                sh 'mvn package -DskipTests'
+                dir('backend') {
+                    echo 'Creation du package...'
+                    sh 'mvn package -DskipTests'
+                }
             }
         }
     }
