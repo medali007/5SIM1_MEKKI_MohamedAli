@@ -23,7 +23,8 @@ pipeline {
             steps {
                 dir('backend') {
                     echo 'Execution des tests...'
-                    sh 'mvn clean verify'
+                    sh 'mvn verify'
+                    sh 'test -s target/site/jacoco/jacoco.xml'
                 }
             }
         }

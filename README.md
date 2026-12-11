@@ -159,13 +159,18 @@ L'application s'ouvre automatiquement sur **http://localhost:4200**
 
 ## 🔧 Intégration Jenkins (CI/CD)
 
-Ce projet est conçu pour être intégré dans un pipeline Jenkins. Un `Jenkinsfile` peut être ajouté à la racine du dépôt pour automatiser les étapes suivantes :
+Ce dépôt contient deux pipelines Jenkins :
+
+- `Jenkinsfile` à la racine : compilation et tests du backend, puis import du rapport JaCoCo dans SonarQube (`backend/target/site/jacoco/jacoco.xml`).
+- `frontend/Jenkinsfile` : build et tests Angular avec couverture LCOV, puis import du rapport dans SonarQube (`frontend/coverage/frontend/lcov.info`).
+
+Un pipeline peut automatiser les étapes suivantes :
 
 ```
 Checkout SCM → Build Backend (mvn) → Tests → Build Frontend (npm) → Archive Artifacts
 ```
 
-Exemple de pipeline :
+Exemple simplifié de pipeline :
 
 ```groovy
 pipeline {
