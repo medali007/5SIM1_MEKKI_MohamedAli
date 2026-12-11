@@ -1,29 +1,13 @@
 pipeline {
     agent any
 
+    triggers { githubPush() }
+
     stages {
-
-        stage('GIT') {
-            steps {
-                echo 'Recuperation du code source...'
-                checkout scm
-            }
-        }
-
-        stage('Build') {
+        stage('Build & Tests') {
             steps {
                 dir('backend') {
-                    echo 'Compilation du projet...'
-                    sh 'mvn clean compile'
-                }
-            }
-        }
-
-        stage('Tests') {
-            steps {
-                dir('backend') {
-                    echo 'Execution des tests...'
-                    sh 'mvn verify'
+                    sh 'mvn clean verify'
                     sh 'test -s target/site/jacoco/jacoco.xml'
                 }
             }
@@ -32,13 +16,10 @@ pipeline {
         stage('SonarQube') {
             steps {
                 dir('backend') {
-                    echo 'Analyse SonarQube...'
                     withSonarQubeEnv('SonarQube') {
-                        sh '''
-                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar \
-                            -Dsonar.projectKey=5SIM1_MEKKI_MohamedAli \
-                            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
-                            '''
+                        sh '''mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar \
+                              -Dsonar.projectKey=5SIM1_MEKKI_MohamedAli \
+                              -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'''
                     }
                 }
             }
@@ -52,23 +33,32 @@ pipeline {
             }
         }
 
-        stage('Package') {
+        stage('Docker Build') {
             steps {
-                dir('backend') {
-                    echo 'Creation du package...'
-                    sh 'mvn package -DskipTests'
+                sh 'docker compose build'
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub',
+                        usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+                    sh 'echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin'
+                    sh 'docker compose push backend frontend'
                 }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh 'docker compose up -d'
+                sh 'docker compose ps'
             }
         }
     }
 
     post {
-        success {
-            echo 'Pipeline execute avec succes !'
-        }
-
-        failure {
-            echo 'Echec du pipeline !'
-        }
+        success { echo 'Pipeline execute avec succes !' }
+        failure { echo 'Pipeline en echec' }
     }
 }
