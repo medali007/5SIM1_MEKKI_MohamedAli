@@ -24,14 +24,14 @@ describe('EntrepriseService', () => {
 
   it('gets all entreprises', () => {
     service.getAll().subscribe();
-    const request = http.expectOne('http://localhost:8080/entreprise/all');
+    const request = http.expectOne('/api/entreprise/all');
     expect(request.request.method).toBe('GET');
     request.flush([]);
   });
 
   it('gets an entreprise by id', () => {
     service.getById(7).subscribe();
-    const request = http.expectOne('http://localhost:8080/entreprise/get/7');
+    const request = http.expectOne('/api/entreprise/get/7');
     expect(request.request.method).toBe('GET');
     request.flush({ id: 7, nom: 'Acme', adresse: 'Tunis' });
   });
@@ -39,7 +39,7 @@ describe('EntrepriseService', () => {
   it('creates an entreprise', () => {
     const entreprise: Entreprise = { nom: 'Acme', adresse: 'Tunis' };
     service.add(entreprise).subscribe();
-    const request = http.expectOne('http://localhost:8080/entreprise/add');
+    const request = http.expectOne('/api/entreprise/add');
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual(entreprise);
     request.flush({ id: 7, ...entreprise });
@@ -48,7 +48,7 @@ describe('EntrepriseService', () => {
   it('updates an entreprise', () => {
     const entreprise: Entreprise = { id: 7, nom: 'Acme', adresse: 'Tunis' };
     service.update(entreprise).subscribe();
-    const request = http.expectOne('http://localhost:8080/entreprise/update');
+    const request = http.expectOne('/api/entreprise/update');
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual(entreprise);
     request.flush(entreprise);
@@ -56,7 +56,7 @@ describe('EntrepriseService', () => {
 
   it('deletes an entreprise', () => {
     service.delete(7).subscribe();
-    const request = http.expectOne('http://localhost:8080/entreprise/delete/7');
+    const request = http.expectOne('/api/entreprise/delete/7');
     expect(request.request.method).toBe('DELETE');
     request.flush(null);
   });

@@ -24,7 +24,7 @@ describe('ProjetDetailleService', () => {
 
   it('gets all projets detailles', () => {
     service.getAll().subscribe();
-    const request = http.expectOne('http://localhost:8080/projet-detaille/all');
+    const request = http.expectOne('/api/projet-detaille/all');
     expect(request.request.method).toBe('GET');
     request.flush([]);
   });
@@ -32,7 +32,7 @@ describe('ProjetDetailleService', () => {
   it('gets a projet detaille by id', () => {
     service.getById(7).subscribe();
     const request = http.expectOne(
-      'http://localhost:8080/projet-detaille/get/7',
+      '/api/projet-detaille/get/7',
     );
     expect(request.request.method).toBe('GET');
     request.flush({
@@ -52,7 +52,7 @@ describe('ProjetDetailleService', () => {
       dateDebut: '2026-01-01',
     };
     service.add(projet).subscribe();
-    const request = http.expectOne('http://localhost:8080/projet-detaille/add');
+    const request = http.expectOne('/api/projet-detaille/add');
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual(projet);
     request.flush({ id: 7, ...projet });
@@ -68,7 +68,7 @@ describe('ProjetDetailleService', () => {
     };
     service.update(projet).subscribe();
     const request = http.expectOne(
-      'http://localhost:8080/projet-detaille/update',
+      '/api/projet-detaille/update',
     );
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual(projet);
@@ -78,7 +78,7 @@ describe('ProjetDetailleService', () => {
   it('deletes a projet detaille', () => {
     service.delete(7).subscribe();
     const request = http.expectOne(
-      'http://localhost:8080/projet-detaille/delete/7',
+      '/api/projet-detaille/delete/7',
     );
     expect(request.request.method).toBe('DELETE');
     request.flush(null);
@@ -87,7 +87,7 @@ describe('ProjetDetailleService', () => {
   it('assigns a projet to a projet detaille', () => {
     service.assignToProjet(7, 3).subscribe();
     const request = http.expectOne(
-      'http://localhost:8080/projet-detaille/assign-projet/7/3',
+      '/api/projet-detaille/assign-projet/7/3',
     );
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({});

@@ -84,7 +84,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: medali19/frontend:latest
+        image: medali19/frontend:v2
         imagePullPolicy: IfNotPresent
         ports: [{containerPort: 80}]
 ---

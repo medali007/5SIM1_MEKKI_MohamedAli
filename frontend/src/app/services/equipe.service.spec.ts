@@ -24,14 +24,14 @@ describe('EquipeService', () => {
 
   it('gets all equipes', () => {
     service.getAll().subscribe();
-    const request = http.expectOne('http://localhost:8080/equipe/all');
+    const request = http.expectOne('/api/equipe/all');
     expect(request.request.method).toBe('GET');
     request.flush([]);
   });
 
   it('gets an equipe by id', () => {
     service.getById(7).subscribe();
-    const request = http.expectOne('http://localhost:8080/equipe/get/7');
+    const request = http.expectOne('/api/equipe/get/7');
     expect(request.request.method).toBe('GET');
     request.flush({ id: 7, nom: 'Equipe A', specialite: 'DevOps' });
   });
@@ -39,7 +39,7 @@ describe('EquipeService', () => {
   it('creates an equipe', () => {
     const equipe: Equipe = { nom: 'Equipe A', specialite: 'DevOps' };
     service.add(equipe).subscribe();
-    const request = http.expectOne('http://localhost:8080/equipe/add');
+    const request = http.expectOne('/api/equipe/add');
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual(equipe);
     request.flush({ id: 7, ...equipe });
@@ -48,7 +48,7 @@ describe('EquipeService', () => {
   it('updates an equipe', () => {
     const equipe: Equipe = { id: 7, nom: 'Equipe A', specialite: 'DevOps' };
     service.update(equipe).subscribe();
-    const request = http.expectOne('http://localhost:8080/equipe/update');
+    const request = http.expectOne('/api/equipe/update');
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual(equipe);
     request.flush(equipe);
@@ -56,7 +56,7 @@ describe('EquipeService', () => {
 
   it('deletes an equipe', () => {
     service.delete(7).subscribe();
-    const request = http.expectOne('http://localhost:8080/equipe/delete/7');
+    const request = http.expectOne('/api/equipe/delete/7');
     expect(request.request.method).toBe('DELETE');
     request.flush(null);
   });
@@ -64,7 +64,7 @@ describe('EquipeService', () => {
   it('assigns an equipe to an entreprise', () => {
     service.assignToEntreprise(7, 3).subscribe();
     const request = http.expectOne(
-      'http://localhost:8080/equipe/assign-entreprise/7/3',
+      '/api/equipe/assign-entreprise/7/3',
     );
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({});
